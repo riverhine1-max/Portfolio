@@ -1,0 +1,188 @@
+/* ==========================================================================
+   PORTFOLIO V2 — HOMEPAGE CONFIGURATION  (single source of truth)
+
+   Every editable decision on the homepage lives here, as plain data.
+   Nothing in home.js is hard-coded to a particular project, colour or section.
+
+   This object is deliberately JSON-shaped (no functions) so the future private
+   Portfolio Studio can read it, validate it, edit it and publish a new version
+   through an authenticated API. No login or admin UI exists in this phase.
+
+   QUICK EDITS
+   - Change the flagship project ........ flagshipProjectId  (an id from projects.js)
+   - Reorder / hide sections ............ sections[]          (order = page order)
+   - Pick the opening background ........ background.initial  ('horizon' | 'obsidian' | 'beyond')
+   - Turn the film down or off .......... animation.intensity ('cinematic' | 'subtle' | 'off')
+   - Choose featured projects ........... featuredProjectIds  (null = use `featured` order in projects.js)
+
+   RULE: only put verified facts in `profile` and `links`. Contact details shown in
+   the concept boards (riverhine.com, river@mtchs.org, noderoom.app, QR codes) were
+   placeholders and are intentionally NOT used here.
+   ========================================================================== */
+window.SITE_CONFIG = {
+  schemaVersion: 1,
+
+  /* ---- Site ------------------------------------------------------------ */
+  site: {
+    name: 'River Hine',
+    url: 'https://riverhine1-max.github.io/Portfolio/',   // current verified URL
+    startYear: 2026                                       // footer shows start–current year
+  },
+
+  /* ---- Branding & typography (applied as CSS custom properties) ---------- */
+  branding: {
+    emblem: { src: 'Images/brand/rh-orbital.webp', width: 540, height: 315, alt: 'RH orbital emblem' },
+    colors: {
+      obsidian: '#0A0B0E',
+      charcoal: '#181A1F',
+      graphite: '#2B2D33',
+      gold: '#D4B780',      // champagne gold
+      ivory: '#EDE6DA'
+    },
+    /* Project tone accents (the `tone` field in projects.js). Used for small status dots only. */
+    toneColors: { jade: '#86E3B8', gold: '#D4B780', ember: '#E8794B', violet: '#A78BFA' },
+    fonts: { body: '"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif' }
+  },
+
+  /* ---- Personal identity (hero) ------------------------------------------ */
+  identity: {
+    intro: 'I’m River Hine.',
+    headline: 'Building what comes next.',
+    roles: ['Developer', 'Founder', 'Creator'],
+    primaryCta: { label: 'Explore My Work', href: '#work' },
+    secondaryCta: { label: 'About Me', href: 'About.html' }
+  },
+
+  /* ---- Cinematic background ---------------------------------------------- */
+  background: {
+    /* 'journey' = one continuous camera drive through every scene, in order.
+       'single'  = hold only `initial` with ambient motion.
+       'static'  = poster image only (no animation). */
+    mode: 'journey',
+    initial: 'horizon',
+    scenes: [
+      { id: 'horizon',  name: 'Horizon',  caption: 'Luxury architecture overlooking mountains',
+        src: 'Images/cinematic/horizon.webp',  src1280: 'Images/cinematic/horizon-1280.webp',  srcMobile: 'Images/cinematic/horizon-m.webp' },
+      { id: 'obsidian', name: 'Obsidian', caption: 'Black-and-gold architectural interior',
+        src: 'Images/cinematic/obsidian.webp', src1280: 'Images/cinematic/obsidian-1280.webp', srcMobile: 'Images/cinematic/obsidian-m.webp' },
+      { id: 'beyond',   name: 'Beyond',   caption: 'Planetary horizon under an eclipse',
+        src: 'Images/cinematic/beyond.webp',   src1280: 'Images/cinematic/beyond-1280.webp',   srcMobile: 'Images/cinematic/beyond-m.webp' }
+    ]
+  },
+
+  /* ---- Motion ------------------------------------------------------------ */
+  animation: {
+    intensity: 'cinematic',   // 'cinematic' | 'subtle' | 'off'  (the OS "reduce motion" setting always wins)
+    reveal: true              // fade-up on scroll
+  },
+
+  /* ---- Flagship project ---------------------------------------------------
+     Change this ONE value and the whole flagship section (name, branding,
+     description, status, media, technology, links) follows. */
+  flagshipProjectId: 'gilded-fate',
+  allowPreviewOverrides: true,        // lets ?flagship=<id> preview another project; set false to disable
+
+  /* ---- Work -------------------------------------------------------------- */
+  work: {
+    featuredProjectIds: null,         // e.g. ['grovefall','exploding-nuts']; null = projects.js `featured` order
+    featuredCount: 4,
+    excludeFlagshipFromFeatured: true,
+    recentCount: 5                    // "Recently updated" list, ordered by verified portfolioUpdated dates
+  },
+
+  /* ---- "Currently building": projects whose listed status matches (flagship excluded). ---- */
+  building: { statusPattern: 'in development|pre-production|prototype|research', max: 4, ids: null },
+
+  /* ---- Page sections: order = page order. `hero` is always first. ---------- */
+  sections: [
+    { id: 'flagship',   enabled: true },
+    { id: 'building',   enabled: true },
+    { id: 'work',       enabled: true },
+    { id: 'experience', enabled: true },
+    { id: 'about',      enabled: true },
+    { id: 'contact',    enabled: true }
+  ],
+
+  /* ---- Navigation ---------------------------------------------------------
+     `soon: true` items are shown honestly as not-yet-available (no link). */
+  nav: {
+    primary: [
+      { id: 'home',       label: 'Home',       href: 'index.html', icon: 'home' },
+      { id: 'projects',   label: 'Projects',   href: 'WorkSample.html', icon: 'grid' },
+      { id: 'experience', label: 'Experience', href: 'Resume.html', icon: 'briefcase' },
+      { id: 'about',      label: 'About',      href: 'About.html', icon: 'user' },
+      { id: 'contact',    label: 'Contact',    href: 'Contact.html', icon: 'mail' }
+    ],
+    secondary: [
+      { id: 'showcase', label: 'Showcase', soon: true, icon: 'play', note: 'Showcase mode is planned and not available yet.' },
+      { id: 'studio',   label: 'Studio',   soon: true, icon: 'lock', note: 'The private Studio is planned and not available yet.', discreet: true }
+    ],
+    more: [   // extra existing pages, listed in the mobile "More" sheet and the footer
+      { label: 'Résumé', href: 'Resume.html' },
+      { label: 'Certifications', href: 'Certifications.html' },
+      { label: 'Full project archive', href: 'WorkSample.html' }
+    ]
+  },
+
+  /* ---- Professional information (verified against the existing site pages:
+          Resume.html, Certifications.html, About.html, Contact.html) ---------- */
+  profile: {
+    location: 'Meridian, Idaho',
+    status: 'Open to internships',
+    portrait: { src: 'Images/optimized/river-portrait.webp', width: 640, height: 977, alt: 'River Hine in his Centennial tennis jacket' },
+    about: {
+      heading: 'A student developer from Meridian, Idaho.',
+      paragraphs: [
+        'I’m a student at Meridian Technical Charter High School, interested in game development, software, and building useful ideas for the web.',
+        'I started with browser projects and expanded into Unity and C# as my ideas became more ambitious. I use AI to help brainstorm, write code, and debug. I choose the direction, test the results, and integrate the work.'
+      ],
+      facts: [['Based in', 'Meridian, Idaho'], ['Graduating', 'Class of 2027'], ['Looking for', 'A senior internship']],
+      links: [
+        { label: 'About me', href: 'About.html', primary: true },
+        { label: 'Résumé', href: 'Resume.html' },
+        { label: 'Contact', href: 'Contact.html' }
+      ]
+    },
+    experience: [
+      { role: 'Crumble Cookie', period: '2025 – Present', summary: 'Prepare and assemble baked goods for customer orders; organize workstations and provide friendly, efficient service.' },
+      { role: 'Salmon Creek Retirement Home', period: '2023 – 2025', summary: 'Assisted with meal service and residents’ dietary needs; cleaned and sanitized the dining environment.' }
+    ],
+    education: [
+      { school: 'Meridian Technical Charter High School', period: 'Expected graduation 2027', place: 'Meridian, Idaho' }
+    ],
+    accomplishments: [
+      { year: '2025', title: 'UX/UI design', text: 'Created a high-fidelity mobile application prototype focused on layout, style, and user experience.' },
+      { year: '2023', title: 'Coding & programming', text: 'Built an API-connected website with responsive layouts and a JavaScript/CSS tower defense game.' },
+      { year: 'Ongoing', title: 'Varsity tennis', text: 'Varsity tennis player at Centennial High School.' }
+    ],
+    certifications: [
+      { name: 'IT Specialist: JavaScript', date: 'May 15, 2025' },
+      { name: 'IT Specialist: HTML & CSS', date: 'Nov 19, 2024' },
+      { name: 'Microsoft Office Specialist: Associate', date: 'Feb 23, 2026' },
+      { name: 'Microsoft Office Specialist: Excel Associate', date: 'Feb 23, 2026' },
+      { name: 'Microsoft Office Specialist: Word', date: 'Sep 25, 2025' },
+      { name: 'Microsoft Office Specialist: PowerPoint', date: 'Apr 24, 2025' },
+      { name: 'OSHA 10-Hour General Industry', date: 'Feb 3, 2026' }
+    ],
+    certificationsHref: 'Certifications.html',
+    skills: ['HTML', 'CSS', 'JavaScript', 'Unity', 'C#', 'PHP', 'Git & GitHub', 'Responsive layouts', 'UI/UX', 'Game systems']
+  },
+
+  /* ---- Verified contact & professional links ------------------------------- */
+  links: {
+    email: 'river.hine1@gmail.com',
+    github: 'https://github.com/riverhine1-max'
+  },
+
+  /* ---- Reserved space for future features (shown as planned, never as working) */
+  planned: [
+    { id: 'business-card', title: 'Digital business card', text: 'A shareable card for introductions. Planned for a later phase.' },
+    { id: 'showcase', title: 'Showcase mode', text: 'A full-screen, cinematic way to present projects. Planned for a later phase.' }
+  ],
+  showPlanned: true,
+
+  footer: {
+    tagline: 'Developer. Founder. Creator.',
+    note: 'Human-directed, AI-assisted.'
+  }
+};

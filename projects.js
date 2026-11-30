@@ -26,6 +26,10 @@
      thumb: 'Images/my-new-game-thumb.webp',
      coverAlt: 'Describe the image',
      page: 'MyNewGame.html',                // optional case-study page
+     portfolioUpdated: '2026-09-29',        // optional ISO date the project last changed IN THIS PORTFOLIO
+                                            //   (taken from repository history). Powers "Recently updated".
+                                            //   Leave it out if you cannot verify the date.
+     brand: { icon: 'Images/my-icon.png' }, // optional real project logo/icon. Never add one you do not have.
      // optional gallery (opens in the project viewer when there is no page):
      description: 'Longer description for the viewer.',
      details: [['Role', 'What you did'], ['Tech', 'Tools used']],
@@ -41,6 +45,7 @@ window.SITE = {
 window.PROJECTS = [
   {
     id: "gilded-fate",
+    portfolioUpdated: "2026-09-29",
     title: "Gilded Fate",
     year: "2026",
     categories: ["game"],
@@ -96,6 +101,7 @@ window.PROJECTS = [
   },
   {
     id: "grovefall",
+    portfolioUpdated: "2026-09-25",
     title: "GROVEFALL",
     year: "2027 target",
     categories: ["concept", "game"],
@@ -118,6 +124,7 @@ window.PROJECTS = [
   },
   {
     id: "exploding-nuts",
+    portfolioUpdated: "2026-09-25",
     title: "Exploding Nuts",
     year: "2025–26",
     categories: ["game"],
@@ -164,6 +171,7 @@ window.PROJECTS = [
   },
   {
     id: "website-demos",
+    portfolioUpdated: "2026-09-25",
     title: "Website Redesigns",
     year: "2026",
     categories: ["web"],
@@ -197,6 +205,8 @@ window.PROJECTS = [
   },
   {
     id: "game-design-copilot",
+    brand: { icon: "Images/portfolio-projects/game-design-copilot-icon.png" },
+    portfolioUpdated: "2026-09-25",
     title: "Game Design Copilot",
     year: "2026",
     categories: ["web"],
@@ -243,6 +253,7 @@ window.PROJECTS = [
   },
   {
     id: "custom-ai",
+    portfolioUpdated: "2026-09-25",
     title: "Custom AI R&D",
     year: "Research",
     categories: ["concept"],
@@ -259,6 +270,7 @@ window.PROJECTS = [
   },
   {
     id: "shinkage",
+    portfolioUpdated: "2026-09-16",
     year: "Lab",
     categories: ["experiment", "game"],
     timeline: 6,
@@ -290,6 +302,7 @@ window.PROJECTS = [
   },
   {
     id: "exploding-nuts-soulslike",
+    portfolioUpdated: "2026-09-16",
     year: "Lab",
     categories: ["experiment", "game"],
     timeline: 5,
@@ -320,6 +333,7 @@ window.PROJECTS = [
   },
   {
     id: "arc-db",
+    portfolioUpdated: "2026-09-15",
     year: "Foundations",
     categories: ["web"],
     timeline: 3,
@@ -350,6 +364,7 @@ window.PROJECTS = [
   },
   {
     id: "arc-ui",
+    portfolioUpdated: "2026-09-15",
     year: "Foundations",
     categories: ["web"],
     timeline: 2,
@@ -379,6 +394,7 @@ window.PROJECTS = [
   },
   {
     id: "snake",
+    portfolioUpdated: "2026-09-15",
     year: "Foundations",
     categories: ["game", "web"],
     timeline: 1,
