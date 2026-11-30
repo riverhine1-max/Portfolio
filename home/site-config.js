@@ -108,19 +108,56 @@ window.SITE_CONFIG = {
   nav: {
     primary: [
       { id: 'home',       label: 'Home',       href: 'index.html', icon: 'home' },
-      { id: 'projects',   label: 'Projects',   href: 'WorkSample.html', icon: 'grid' },
+      { id: 'projects',   label: 'Projects',   href: 'Projects.html', icon: 'grid' },
       { id: 'experience', label: 'Experience', href: 'Resume.html', icon: 'briefcase' },
       { id: 'about',      label: 'About',      href: 'About.html', icon: 'user' },
       { id: 'contact',    label: 'Contact',    href: 'Contact.html', icon: 'mail' }
     ],
     secondary: [
-      { id: 'showcase', label: 'Showcase', soon: true, icon: 'play', note: 'Showcase mode is planned and not available yet.' },
-      { id: 'studio',   label: 'Studio',   soon: true, icon: 'lock', note: 'The private Studio is planned and not available yet.', discreet: true }
+      { id: 'showcase', label: 'Showcase', href: 'Showcase.html', icon: 'play', accent: true },
+      { id: 'studio',   label: 'Studio',   soon: true, icon: 'lock', note: 'The private Studio needs a secure backend and is not available yet.', discreet: true }
     ],
     more: [   // extra existing pages, listed in the mobile "More" sheet and the footer
+      { label: 'Digital business card', href: 'Card.html' },
       { label: 'Résumé', href: 'Resume.html' },
       { label: 'Certifications', href: 'Certifications.html' },
-      { label: 'Full project archive', href: 'WorkSample.html' }
+      { label: 'Classic project archive', href: 'WorkSample.html' }
+    ]
+  },
+
+  /* ---- Collections: named, shareable views of the same catalog (Projects.html?collection=games,
+          Showcase.html?collection=games). `filter.categories` uses the `categories` field in projects.js. ---- */
+  collections: [
+    { id: 'all',   name: 'All work',          enabled: true, filter: null },
+    { id: 'games', name: 'Games',             enabled: true, filter: { categories: ['game'] } },
+    { id: 'web',   name: 'Web & software',    enabled: true, filter: { categories: ['web'] } },
+    { id: 'labs',  name: 'Labs & concepts',   enabled: true, filter: { categories: ['experiment', 'concept'] } }
+  ],
+
+  /* ---- Status groups for the library filter (regex on the project's listed status) ---- */
+  statusGroups: [
+    { id: 'live',     label: 'Live & playable',      match: 'live|playable|interactive' },
+    { id: 'building', label: 'In progress',          match: 'development|pre-production|prototype|research' },
+    { id: 'studies',  label: 'Studies & experiments', match: 'experiment|study' }
+  ],
+
+  library: { heading: 'A collection of my work.', lede: 'Games, websites, and experiments. Search, filter, and sort. Every entry links to what actually exists.' },
+
+  /* ---- Showcase (Showcase.html) ---- */
+  showcase: { autoplaySeconds: 9, includeIntro: true },
+
+  /* ---- Search / command palette (Ctrl/⌘ K). Projects are indexed automatically from projects.js. ---- */
+  search: {
+    pages: [
+      { label: 'Home', href: 'index.html', keywords: 'start hero river hine' },
+      { label: 'Projects library', href: 'Projects.html', keywords: 'work games websites search filter' },
+      { label: 'Showcase', href: 'Showcase.html', keywords: 'presentation fullscreen cinematic' },
+      { label: 'Experience & résumé', href: 'Resume.html', keywords: 'resume experience skills education jobs' },
+      { label: 'About', href: 'About.html', keywords: 'about story student meridian tennis' },
+      { label: 'Contact', href: 'Contact.html', keywords: 'email hire internship github' },
+      { label: 'Certifications', href: 'Certifications.html', keywords: 'credentials javascript html css microsoft office osha' },
+      { label: 'Digital business card', href: 'Card.html', keywords: 'vcard qr save contact share' },
+      { label: 'Classic project archive', href: 'WorkSample.html', keywords: 'archive timeline index' }
     ]
   },
 
@@ -174,10 +211,11 @@ window.SITE_CONFIG = {
     github: 'https://github.com/riverhine1-max'
   },
 
-  /* ---- Reserved space for future features (shown as planned, never as working) */
-  planned: [
-    { id: 'business-card', title: 'Digital business card', text: 'A shareable card for introductions. Planned for a later phase.' },
-    { id: 'showcase', title: 'Showcase mode', text: 'A full-screen, cinematic way to present projects. Planned for a later phase.' }
+  /* ---- Feature tiles in the About section. `href` = working; no `href` = shown as planned, never as working. ---- */
+  features: [
+    { title: 'Digital business card', text: 'Save my contact details to your phone and share this site with a QR code.', href: 'Card.html', tag: 'Available', cta: 'Open the card' },
+    { title: 'Showcase mode', text: 'A full-screen, cinematic walk through selected projects with keyboard and swipe controls.', href: 'Showcase.html', tag: 'Available', cta: 'Enter the showcase' },
+    { title: 'Private Studio', text: 'A secure place to manage this site. Needs a backend and owner login; planned for a later phase.', tag: 'Planned' }
   ],
   showPlanned: true,
 

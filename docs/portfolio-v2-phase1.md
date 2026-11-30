@@ -51,17 +51,29 @@ Horizon (push toward the pavilion) → drives into the glowing glass with speed 
 Fog, shimmer, rays, dust, bloom, grain, vignette and lighting are procedural. Fallbacks: poster image (reduced motion, Data Saver, `intensity:'off'`), 2D transform fallback when WebGL is unavailable, portrait crops for phones, pause control, pauses when off-screen or tab hidden.
 The stills are single images, so there is no true parallax and no vehicle is shown: the "drive" is camera motion only.
 
+## Additional pages (phase 2 and 3, front-end only)
+| Page | What it does |
+|---|---|
+| `Projects.html` | Project library: search, collections (All / Games / Web & software / Labs & concepts), status filter, sort (featured / recently updated / A–Z), card and compact-list layouts, empty state, shareable URL state. One card per catalog record. |
+| `Project.html?id=` | Shared detail template for every project: status, summary, details, technology, media stage, links, related work. Projects that already have a case-study page keep that route and link to it. Unknown id → friendly not-found + `noindex`. |
+| `Showcase.html` | Full-screen presentation: intro + one slide per project (or a collection), arrow keys, swipe, Space to pause autoplay, F for full screen (hidden where unsupported), Esc / Exit, reduced-motion starts paused. |
+| `Card.html` | Digital business card: real `.vcf` download (name, title, email, portfolio and GitHub URLs only) and a QR code for the verified portfolio URL (vendored MIT `qrcode-generator`). |
+| Ctrl/⌘ K palette | Search across projects and pages on every V2 page; Esc always closes. |
+
+Shared code: `home/core.js` (navigation, dock, footer, palette, cards, media stage). Collections, status groups, search pages and feature tiles live in `home/site-config.js`.
+
 ## Test evidence (local, automated, Chromium/Playwright)
-82 checks passed, 0 failed, covering: widths 320 / 390 / 768 / 1280 / 1920 (no horizontal overflow, no broken images, no failed requests, no console errors, nav / dock visible and persistent while scrolling, hero text inside the viewport); switching the flagship to **every** catalog project (name, status, tags, case-study link, media or clean text-only layout, no duplication in Selected work); `?flagship=` override and invalid-id fallback; a real edit of the served `site-config.js` (flagship changed, a section disabled, intensity `off`); empty catalog (flagship and building sections hidden, no errors); non-public record never shown; section order from config; keyboard Tab order (skip link, nav, CTAs); Showcase/Studio explain "not available yet" and never navigate; pause / resume and time freezing; reduced motion (poster only, content visible); no-WebGL fallback; all 11 distinct internal links resolve; in-page anchors exist.
-Measured first-view transfer (local server, includes lazily-loaded flagship thumbnails): ~1.1 MB desktop, ~0.85 MB phone. No real-network timings or GPU frame-rate measurements were possible in this environment (software rendering), so none are claimed.
+**Homepage suite: 82 passed, 0 failed.** Widths 320 / 390 / 768 / 1280 / 1920 (overflow, images, requests, console, nav/dock persistence, hero fit); flagship switched to every catalog project; `?flagship=` override and invalid id; a real edit of the served `site-config.js` (flagship, hidden section, intensity off); empty catalog; non-public record never shown; section order; keyboard order; Studio is honest; pause/resume; reduced motion; no-WebGL fallback; 11 internal links and in-page anchors.
+**New-pages + regression suite: 126 passed, 4 failed (all four are pre-existing V1 issues, files untouched).** Every new page at 320 / 390 / 768 / 1024 / 1440 (no overflow, images load, no errors); library search/collection/status/sort/view/URL restore, no duplicate records, empty state; detail page for **all 11 projects** plus not-found; Showcase keys, swipe, wrap-around, collection switch, Esc exit, reduced motion; business card vCard content (no unverified details), QR render, real download; palette on three pages; nav Showcase link and honest Studio; and 18 existing V1 pages load.
+Pre-existing V1 failures, not caused by V2 and not linked from the homepage: `Items.html`, `Weapons.html`, `Enemies.html` reference images that are not in the repository (`Images/Logo.png`, `Images/CustomizationImages/...`); `404.html` uses `/Portfolio/...` absolute paths, which only resolve under the GitHub Pages sub-path.
+Measured first-view transfer (local server): ~1.1 MB desktop, ~0.85 MB phone. No real-network timings or GPU frame rates were possible here, so none are claimed.
 
 ## Not done / deferred
-- **RH emblem is a raster cut-out** of the approved concept board, not a vector. A production SVG recreation is still needed (brief item "recreate RH as scalable original vector artwork").
-- No light theme, search, command palette or breadcrumbs (later phases). No Studio, Showcase, business card — shown only as clearly marked "soon / planned".
-- Nav on other pages is still V1's; the new nav/footer are not yet shared components.
-- Experience data are the verified items from the existing Resume page; project-detail "Currently building" derives from each project's listed status.
+- **Private Studio, analytics, automatic sync, contact inbox, backups UI, JARVIS API**: need a real backend and owner authorisation; see `docs/adr-0001-studio-backend.md`. Nothing is faked; Studio shows "Soon".
+- **RH emblem is a raster cut-out** of the approved concept board, not vector. A production SVG is still needed.
+- Light/system theme, breadcrumbs, project-page custom themes, and the tailored-résumé/PDF builder are not built (the existing Résumé page and its PDF button are unchanged).
+- Existing inner pages (About, Résumé, Contact, Certifications, case studies) keep their V1 look and header; the V2 navigation/footer are not applied to them. Visitors can move between both freely.
 - Real-device checks (an actual iPhone / Safari) have not been done; emulation only. Contrast was reviewed visually, not with a tool.
-- No GitHub Pages preview exists for this branch; review locally (`python3 -m http.server` in the repo root, open `/index.html`).
 
 ## Placeholders to ignore
 `riverhine.com`, `river@mtchs.org`, `noderoom.app`, QR codes, names, dates and metrics in the concept boards are illustrative and are **not** used anywhere in the code.
