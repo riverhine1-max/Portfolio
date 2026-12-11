@@ -48,7 +48,7 @@ window.SITE_CONFIG = {
   identity: {
     intro: 'I’m River Hine.',
     headline: 'Building what comes next.',
-    roles: ['Developer', 'Founder', 'Creator'],
+    roles: ['Software development', 'AI automation', 'Game development'],
     primaryCta: { label: 'Explore My Work', href: '#work' },
     secondaryCta: { label: 'About Me', href: 'About.html' }
   },
@@ -79,14 +79,14 @@ window.SITE_CONFIG = {
   /* ---- Flagship project ---------------------------------------------------
      Change this ONE value and the whole flagship section (name, branding,
      description, status, media, technology, links) follows. */
-  flagshipProjectId: 'gilded-fate',
+  flagshipProjectId: 'noderoom',
   allowPreviewOverrides: true,        // lets ?flagship=<id> preview another project; set false to disable
 
   /* ---- Work -------------------------------------------------------------- */
   work: {
-    featuredProjectIds: null,         // e.g. ['grovefall','exploding-nuts']; null = projects.js `featured` order
-    featuredCount: 4,
-    excludeFlagshipFromFeatured: true,
+    featuredProjectIds: ["noderoom","table-games","gilded-fate","game-design-copilot","exploding-nuts"],
+    featuredCount: 5,
+    excludeFlagshipFromFeatured: false,
     recentCount: 5                    // "Recently updated" list, ordered by verified portfolioUpdated dates
   },
 
@@ -95,9 +95,9 @@ window.SITE_CONFIG = {
 
   /* ---- Page sections: order = page order. `hero` is always first. ---------- */
   sections: [
-    { id: 'flagship',   enabled: true },
-    { id: 'building',   enabled: true },
     { id: 'work',       enabled: true },
+    { id: 'flagship',   enabled: false },
+    { id: 'building',   enabled: false },
     { id: 'experience', enabled: true },
     { id: 'about',      enabled: true },
     { id: 'contact',    enabled: true }
@@ -129,9 +129,11 @@ window.SITE_CONFIG = {
           Showcase.html?collection=games). `filter.categories` uses the `categories` field in projects.js. ---- */
   collections: [
     { id: 'all',   name: 'All work',          enabled: true, filter: null },
+    { id: 'featured', name: 'Featured', enabled: true, filter: { categories: ['featured'] } },
+    { id: 'other', name: 'Other work', enabled: true, filter: { categories: ['other'] } },
     { id: 'games', name: 'Games',             enabled: true, filter: { categories: ['game'] } },
     { id: 'web',   name: 'Web & software',    enabled: true, filter: { categories: ['web'] } },
-    { id: 'labs',  name: 'Labs & concepts',   enabled: true, filter: { categories: ['experiment', 'concept'] } }
+    { id: 'labs',  name: 'Experiments & concepts',   enabled: true, filter: { categories: ['experiment', 'concept'] } }
   ],
 
   /* ---- Status groups for the library filter (regex on the project's listed status) ---- */
@@ -165,15 +167,15 @@ window.SITE_CONFIG = {
           Resume.html, Certifications.html, About.html, Contact.html) ---------- */
   profile: {
     location: 'Meridian, Idaho',
-    status: 'Open to internships',
+    status: 'Open to paid part-time work and internships',
     portrait: { src: 'Images/optimized/river-portrait.webp', width: 640, height: 977, alt: 'River Hine in his Centennial tennis jacket' },
     about: {
       heading: 'A student developer from Meridian, Idaho.',
       paragraphs: [
-        'I’m a student at Meridian Technical Charter High School, interested in game development, software, and building useful ideas for the web.',
+        'I’m a student developer interested in software, AI automation, game development and building useful ideas for the web.',
         'I started with browser projects and expanded into Unity and C# as my ideas became more ambitious. I use AI to help brainstorm, write code, and debug. I choose the direction, test the results, and integrate the work.'
       ],
-      facts: [['Based in', 'Meridian, Idaho'], ['Graduating', 'Class of 2027'], ['Looking for', 'A senior internship']],
+      facts: [['Based in', 'Meridian, Idaho'], ['Graduating', 'Class of 2027'], ['Looking for', 'Part-time software or AI automation work']],
       links: [
         { label: 'About me', href: 'About.html', primary: true },
         { label: 'Résumé', href: 'Resume.html' },
@@ -181,8 +183,10 @@ window.SITE_CONFIG = {
       ]
     },
     experience: [
-      { role: 'Crumble Cookie', period: '2025 – Present', summary: 'Prepare and assemble baked goods for customer orders; organize workstations and provide friendly, efficient service.' },
-      { role: 'Salmon Creek Retirement Home', period: '2023 – 2025', summary: 'Assisted with meal service and residents’ dietary needs; cleaned and sanitized the dining environment.' }
+      { role: 'Idaho Youth Ranch · Web Development Intern', period: '2026', summary: 'Web development, workflow automation using Make.com, and documentation.' },
+      { role: 'MOD Pizza · Team Member', period: 'Dec 2026 – Present', summary: 'Customer service and team operations.' },
+      { role: 'Crumbl Cookie', period: 'Oct 2025 – Nov 2026', summary: 'Customer service, order preparation and team operations.' },
+      { role: 'Salmon Creek Retirement · Server', period: 'Oct 2024 – Oct 2026', summary: 'Meal service and dining room operations.' }
     ],
     education: [
       { school: 'Meridian Technical Charter High School', period: 'Expected graduation 2027', place: 'Meridian, Idaho' }
@@ -202,7 +206,7 @@ window.SITE_CONFIG = {
       { name: 'OSHA 10-Hour General Industry', date: 'Feb 3, 2026' }
     ],
     certificationsHref: 'Certifications.html',
-    skills: ['HTML', 'CSS', 'JavaScript', 'Unity', 'C#', 'PHP', 'Git & GitHub', 'Responsive layouts', 'UI/UX', 'Game systems']
+    skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Supabase', 'Vercel', 'Make.com', 'AI-assisted development', 'Unity', 'C#', 'PHP', 'Git & GitHub', 'UI/UX']
   },
 
   /* ---- Verified contact & professional links ------------------------------- */
