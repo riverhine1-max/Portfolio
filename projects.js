@@ -174,9 +174,9 @@ window.PROJECTS = [
       "UI/UX",
       "Balancing"
     ],
-    "cover": "Images/portfolio-projects/gilded-fate-title-20260916.webp",
-    "thumb": "Images/optimized/gilded-fate-title-20260916-thumb.webp",
-    "coverAlt": "Archived September Gilded Fate title screen (previous design)",
+    "cover": "Images/portfolio-projects/gilded-fate-december-update.svg",
+    "thumb": "Images/portfolio-projects/gilded-fate-december-update.svg",
+    "coverAlt": "Gilded Fate December development update title card, not a gameplay screenshot",
     "focus": "50% 45%",
     "page": "GildedFate.html",
     "size": "xl",
