@@ -106,9 +106,9 @@ window.PROJECTS = [
     ],
     "featured": 2,
     "discipline": "3D browser games · Game systems",
-    "status": "In development",
+    "status": "In development · Steam planned",
     "tone": "gold",
-    "summary": "Two 3D table games in development: Exploding Pool, now expanding into the Midnight Rail, and 3D Chess.",
+    "summary": "A collection of two 3D table games in development for a planned Steam release: Exploding Pool and 3D Chess.",
     "tags": [
       "JavaScript",
       "3D",
@@ -118,20 +118,20 @@ window.PROJECTS = [
     "cover": "Images/portfolio-projects/table-games-portfolio.svg",
     "thumb": "Images/portfolio-projects/table-games-portfolio.svg",
     "coverAlt": "Pool and chess project illustration, not gameplay",
-    "note": "December development update. Current gameplay screenshots are pending; the cover is a project illustration.",
-    "description": "Two games presented as one collection. Exploding Pool includes 8-ball and 9-ball rules, cue physics, AI opponents and cinematic camera transitions. December source updates expand the Midnight Rail underground venue with a challenge wall, practice laboratory, dressing station and replay theater. 3D Chess is an early independent game with traditional rules and a premium presentation. Both are in development; deployment and current visuals need verification.",
+    "note": "In development for a planned Steam release. Browser development previews are not the final commercial release.",
+    "description": "Exploding Pool and 3D Chess are two games presented as one collection, with a planned commercial release on Steam. Exploding Pool focuses on 8-ball and 9-ball, cue physics, AI opponents and cinematic camera transitions. 3D Chess focuses on traditional chess rules and a premium 3D presentation. Both remain in development; a Steam store page, price and release date have not been verified.",
     "details": [
       [
         "Exploding Pool",
         "Three.js, JavaScript, cue-sports physics, 8-ball and 9-ball rules"
       ],
       [
-        "December update",
-        "Midnight Rail, 25 challenge puzzles, practice laboratory, replay theater and dressing station; implemented in source, live preview not verified"
+        "3D Chess",
+        "Traditional chess rules and 3D presentation; in development"
       ],
       [
-        "3D Chess",
-        "Early development: traditional chess rules and 3D presentation"
+        "Release direction",
+        "Planned commercial Steam collection; no confirmed release date"
       ],
       [
         "Media",
