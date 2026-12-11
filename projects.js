@@ -39,17 +39,117 @@
    }
    ========================================================================== */
 window.SITE = {
-  openSlots: 1 // reserved "next project" cards shown after your work
+  openSlots: 0 // reserved "next project" cards shown after your work
 };
 
 window.PROJECTS = [
+  {
+    "id": "noderoom",
+    "portfolioUpdated": "2026-12-10",
+    "title": "Noderoom",
+    "year": "2026",
+    "categories": [
+      "web",
+      "featured"
+    ],
+    "featured": 1,
+    "discipline": "React · TypeScript · Supabase",
+    "status": "In development",
+    "tone": "jade",
+    "summary": "A mobile-first productivity workspace for organizing projects, tasks, goals and planning.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Product design",
+      "GitHub"
+    ],
+    "cover": "Images/portfolio-projects/noderoom-portfolio.svg",
+    "thumb": "Images/portfolio-projects/noderoom-portfolio.svg",
+    "coverAlt": "Noderoom project illustration, not an application screenshot",
+    "note": "Project illustration. Private workspace and source code are not shared.",
+    "description": "A productivity application exploring how connected tools and a structured workspace support personal project management. I direct the product, design workflows, and use AI-assisted development to iterate and test the experience.",
+    "details": [
+      [
+        "Focus",
+        "Product design, responsive interfaces, data organization and authentication"
+      ],
+      [
+        "Technology",
+        "React, TypeScript, Vite, Supabase, GitHub"
+      ],
+      [
+        "Development",
+        "AI-assisted implementation, integration and testing; private user data is not part of this portfolio."
+      ]
+    ],
+    "links": [
+      [
+        "Public product website",
+        "https://www.noderoom.app/",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "table-games",
+    "portfolioUpdated": "2026-12-10",
+    "title": "Exploding Pool & 3D Chess",
+    "year": "2026",
+    "categories": [
+      "game",
+      "featured"
+    ],
+    "featured": 2,
+    "discipline": "3D browser games · Game systems",
+    "status": "In development",
+    "tone": "gold",
+    "summary": "Two independent 3D table-game projects presented as one collection: Exploding Pool and a premium chess experience.",
+    "tags": [
+      "JavaScript",
+      "3D",
+      "Game design",
+      "AI-assisted development"
+    ],
+    "cover": "Images/portfolio-projects/table-games-portfolio.svg",
+    "thumb": "Images/portfolio-projects/table-games-portfolio.svg",
+    "coverAlt": "Pool and chess project illustration, not gameplay",
+    "note": "Both games are development projects. Artwork is an illustration, not captured gameplay.",
+    "description": "Exploding Pool explores cue-sports physics, 8-ball and 9-ball rules, AI opponents and cinematic camera transitions. The chess project explores traditional chess rules and a premium 3D presentation. Each is developed separately and remains in progress.",
+    "details": [
+      [
+        "Exploding Pool",
+        "Three.js, JavaScript, billiards physics and game rules"
+      ],
+      [
+        "3D Chess",
+        "Traditional chess rules and a 3D interface; in development"
+      ],
+      [
+        "My role",
+        "Game direction, interaction design, AI-assisted implementation and iteration"
+      ]
+    ],
+    "links": [
+      [
+        "Exploding Pool development preview",
+        "https://river-exploding-pool.vercel.app/",
+        true
+      ],
+      [
+        "3D Chess development preview",
+        "https://chess-obsidian-ivory.vercel.app/",
+        false
+      ]
+    ]
+  },
   {
     id: "gilded-fate",
     portfolioUpdated: "2026-09-29",
     title: "Gilded Fate",
     year: "2026",
-    categories: ["game"],
-    featured: 1,
+    categories: ["game", "featured"],
+    featured: 3,
     timeline: 8,
     era: "Now · Flagship",
     discipline: "Unity · C# · Roguelike deckbuilder",
@@ -92,9 +192,7 @@ window.PROJECTS = [
       { type: "image", src: "Images/portfolio-projects/gilded-fate-binding-20260916.webp", thumbnail: "Images/optimized/gilded-fate-binding-20260916-thumb.webp", alt: "Choose a Binding" },
       { type: "image", src: "Images/portfolio-projects/gilded-fate-shop-20260916.webp", thumbnail: "Images/optimized/gilded-fate-shop-20260916-thumb.webp", alt: "The Thread Broker — shop" }
     ],
-    links: [
-      ["View GitHub repository", "https://github.com/riverhine1-max/gilded-fate",true]
-    ],
+    links: [],
     modalType: "Unity • C# • Roguelike Deckbuilder",
     modalStatus: "Flagship project · Active development",
     description: "My current flagship project: a dark-fantasy roguelike deckbuilder built in Unity. It includes three playable heroes with distinct systems, a branching map, card/relic collections, status effects, controller support, progression, combat presentation, and ongoing balance and polish work."
@@ -104,8 +202,7 @@ window.PROJECTS = [
     portfolioUpdated: "2026-09-25",
     title: "GROVEFALL",
     year: "2027 target",
-    categories: ["concept", "game"],
-    featured: 2,
+    categories: ["concept", "game", "experiment"],
     timeline: 9,
     era: "Next · Dream game",
     discipline: "Third-person action adventure · Concept",
@@ -127,8 +224,8 @@ window.PROJECTS = [
     portfolioUpdated: "2026-09-25",
     title: "Exploding Nuts",
     year: "2025–26",
-    categories: ["game"],
-    featured: 3,
+    categories: ["game", "featured"],
+    featured: 5,
     timeline: 4,
     era: "From browser to Unity",
     discipline: "JavaScript → Unity · C#",
@@ -174,8 +271,7 @@ window.PROJECTS = [
     portfolioUpdated: "2026-09-25",
     title: "Website Redesigns",
     year: "2026",
-    categories: ["web"],
-    featured: 4,
+    categories: ["web", "other"],
     timeline: 7,
     era: "Real-world applications",
     discipline: "Web design · Responsive · GitHub Pages",
@@ -209,8 +305,8 @@ window.PROJECTS = [
     portfolioUpdated: "2026-09-25",
     title: "Game Design Copilot",
     year: "2026",
-    categories: ["web"],
-    featured: 5,
+    categories: ["web", "featured"],
+    featured: 4,
     timeline: 10.5,
     era: "Next · First research prototype",
     discipline: "AI app · TypeScript · React · Electron",
@@ -256,7 +352,7 @@ window.PROJECTS = [
     portfolioUpdated: "2026-09-25",
     title: "Custom AI R&D",
     year: "Research",
-    categories: ["concept"],
+    categories: ["concept", "experiment"],
     timeline: 10,
     era: "Next · Research",
     discipline: "Creative-workflow research",
@@ -335,7 +431,7 @@ window.PROJECTS = [
     id: "arc-db",
     portfolioUpdated: "2026-09-15",
     year: "Foundations",
-    categories: ["web"],
+    categories: ["web", "other"],
     timeline: 3,
     era: "Working with data",
     title: "ARC Raiders Database",
@@ -366,7 +462,7 @@ window.PROJECTS = [
     id: "arc-ui",
     portfolioUpdated: "2026-09-15",
     year: "Foundations",
-    categories: ["web"],
+    categories: ["web", "other"],
     timeline: 2,
     era: "First interfaces",
     title: "ARC Raiders UX/UI Study",
@@ -396,7 +492,7 @@ window.PROJECTS = [
     id: "snake",
     portfolioUpdated: "2026-09-15",
     year: "Foundations",
-    categories: ["game", "web"],
+    categories: ["game", "web", "other"],
     timeline: 1,
     era: "First game loops",
     title: "Snake",
