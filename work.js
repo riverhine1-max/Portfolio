@@ -11,14 +11,14 @@
   const $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = n => String(n).padStart(2, '0');
-  const PROJECTS = window.PROJECTS || [];
+  const PROJECTS = (window.PROJECTS || []).slice().sort((a,b)=>(a.featured || 99)-(b.featured || 99));
   const SITE = window.SITE || { openSlots: 2 };
   const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGallery = p => (p.media && p.media.length) || (p.images && p.images.length) || p.live;
   const dotClass = t => t === 'gold' ? ' dot--gold' : t === 'ember' ? ' dot--ember' : '';
   const chip = p => `<span class="chip chip--${esc(p.tone || 'gold')} status"><i class="dot${dotClass(p.tone)}"></i>${esc(p.status)}</span>`;
-  const CATS = [['all', 'All work'], ['game', 'Games'], ['web', 'Web'], ['experiment', 'Experiments'], ['concept', 'Concepts']];
+  const CATS = [['all', 'All work'], ['featured', 'Featured'], ['other', 'Other work'], ['game', 'Games'], ['web', 'Web'], ['experiment', 'Experiments'], ['concept', 'Concepts']];
 
   /* ------------------------------------------------------------- grid */
   const grid = $('#projectGrid'), index = $('#projectIndex'), timeline = $('#projectTimeline');
