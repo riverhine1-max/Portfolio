@@ -101,8 +101,9 @@
   function renderWork(el) {
     const feat = featuredProjects(), recent = recentProjects();
     el.innerHTML = `<div class="wrap">
-      <header class="sec-head sec-head__row" data-reveal><div style="display:grid;gap:1rem;max-width:40rem"><p class="eyebrow">Selected work</p><h2 id="work-title">Games, systems, and websites.</h2></div><a class="link" href="Projects.html">All ${catalog.length} projects ${icon('arrow')}</a></header>
+      <header class="sec-head sec-head__row" data-reveal><div style="display:grid;gap:1rem;max-width:40rem"><p class="eyebrow">Selected work</p><h2 id="work-title">Software, AI automation, and games.</h2></div><a class="link" href="Projects.html">All ${catalog.length} projects ${icon('arrow')}</a></header>
       ${feat.length ? `<div class="cards">${feat.map(p => cardHTML(p)).join('')}</div>` : ''}
+      <div class="actions" style="margin-top:1.5rem"><a class="link" href="Projects.html?collection=labs">Explore experiments ${icon('arrow')}</a><a class="link" href="Projects.html?collection=other">Other work ${icon('arrow')}</a></div>
       ${recent.length ? `<div class="recent" data-reveal><h3>Recently updated</h3><ol>${recent.map(p => { const href = projectHref(p); return `<li><a href="${esc(href)}"><time datetime="${esc(p.portfolioUpdated)}">${esc(fmtDate(p.portfolioUpdated))}</time><strong>${esc(p.title)}</strong><span class="type">${esc(p.discipline || p.status || '')}</span>${icon('arrow')}</a></li>`; }).join('')}</ol><p class="recent__note">Dates are when each project was last updated in this portfolio, taken from the repository history.</p></div>` : ''}
     </div>`;
     el.setAttribute('aria-labelledby', 'work-title');
